@@ -115,30 +115,47 @@ function handleNewsletterSubmit(e) {
   submitBtn.textContent = 'Subscribing...';
   submitBtn.disabled = true;
 
+  const payload = new FormData();
+  payload.append('name', 'Newsletter subscriber');
+  payload.append('email', email);
+  payload.append('inquiry_type', 'Newsletter Subscription');
+  payload.append('message', 'Please add this email address to the Social Mate event updates list.');
+
+  fetch('/api/contact', { method: 'POST', body: payload })
+    .then(response => {
+      showNewsletterMessage(form, response.ok
+        ? 'Thank you for subscribing! Please check your inbox for a confirmation email.'
+        : 'Sorry, we could not subscribe you right now. Please try again or contact us.', response.ok);
+      if (response.ok) form.reset();
+    })
+    .catch(() => {
+      showNewsletterMessage(form, 'Sorry, we could not subscribe you right now. Please try again or contact us.', false);
+    })
+    .finally(() => {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    });
+}
+
+// Newsletter result message
+function showNewsletterMessage(form, text, ok) {
+  const msg = document.createElement('div');
+  msg.className = ok ? 'success-message' : 'error-message';
+  msg.style.cssText = `
+    background: ${ok ? '#10b981' : '#ef4444'};
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    animation: fadeInUp 0.3s ease-out;
+  `;
+  msg.textContent = text;
+  form.parentNode.insertBefore(msg, form);
+
   setTimeout(() => {
-    const successMsg = document.createElement('div');
-    successMsg.className = 'success-message';
-    successMsg.style.cssText = `
-      background: #10b981;
-      color: white;
-      padding: 1rem;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      animation: fadeInUp 0.3s ease-out;
-    `;
-    successMsg.textContent = 'Thank you for subscribing!';
-
-    form.parentNode.insertBefore(successMsg, form);
-    form.reset();
-
-    setTimeout(() => {
-      successMsg.style.animation = 'fadeOut 0.3s ease-out';
-      setTimeout(() => successMsg.remove(), 300);
-    }, 3000);
-
-    submitBtn.textContent = originalText;
-    submitBtn.disabled = false;
-  }, 1000);
+    msg.style.animation = 'fadeOut 0.3s ease-out';
+    setTimeout(() => msg.remove(), 300);
+  }, 5000);
 }
 
 // Email validation

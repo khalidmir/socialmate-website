@@ -147,6 +147,8 @@ export async function onRequest(context) {
       });
     }
 
+    const isNewsletter = inquiryType === 'Newsletter Subscription';
+
     // Build email to admin
     const adminHtml = `
 <!DOCTYPE html>
@@ -212,11 +214,14 @@ export async function onRequest(context) {
 <body>
   <div class="container">
     <div class="header">
-      <h2>Thank You for Contacting Us</h2>
+      <h2>${isNewsletter ? 'You Are Subscribed' : 'Thank You for Contacting Us'}</h2>
     </div>
     <div class="content">
-      <p>Hi ${name.split(' ')[0]},</p>
-      <p>We've received your inquiry and appreciate you reaching out to Social Mate. Our team will review your message and get back to you within 24 business hours.</p>
+      ${isNewsletter
+        ? `<p>Hi,</p>
+      <p>Thank you for subscribing to Social Mate event updates. We will email you when new networking events in Dubai are announced. To unsubscribe at any time, reply to info@mail.socialmate.org with "Unsubscribe".</p>`
+        : `<p>Hi ${name.split(' ')[0]},</p>
+      <p>We've received your inquiry and appreciate you reaching out to Social Mate. Our team will review your message and get back to you within 24 business hours.</p>`}
       <p><strong>Your message details:</strong></p>
       <ul>
         <li><strong>Inquiry Type:</strong> ${inquiryType}</li>
@@ -252,7 +257,7 @@ export async function onRequest(context) {
     // Send confirmation email to user
     await sendViaGmail(env, {
       to: email,
-      subject: 'We Received Your Message - Social Mate',
+      subject: isNewsletter ? 'You Are Subscribed to Social Mate Event Updates' : 'We Received Your Message - Social Mate',
       html: userHtml,
     });
 

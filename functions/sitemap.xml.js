@@ -17,7 +17,8 @@ const STATIC_PAGES = [
   { loc: '/contact.html', priority: '0.8', changefreq: 'monthly', lastmod: '2026-10-27' },
   { loc: '/privacy.html', priority: '0.5', changefreq: 'yearly', lastmod: '2026-10-27' },
   { loc: '/terms.html', priority: '0.5', changefreq: 'yearly', lastmod: '2026-10-27' },
-  { loc: '/cookies.html', priority: '0.5', changefreq: 'yearly', lastmod: '2026-10-27' }
+  { loc: '/cookies.html', priority: '0.5', changefreq: 'yearly', lastmod: '2026-10-27' },
+  { loc: '/refund-policy.html', priority: '0.5', changefreq: 'yearly', lastmod: '2026-12-16' }
 ];
 
 // Reads a static data file from the same deployment. Uses the assets binding when
