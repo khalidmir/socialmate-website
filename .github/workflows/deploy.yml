@@ -11,10 +11,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy to Cloudflare Pages
+      # Deploy ONLY public files. Deploying "." publishes README.md, deploy.sh,
+      # wrangler.toml and the function source code.
+      - name: Build public-only folder
         run: |
-          npm install -g wrangler
-          wrangler pages deploy . --project-name=socialmate
+          set -e
+          mkdir -p _deploy/public
+          cp 404.html _redirects _routes.json *.html blog-posts.json jobs-openings.json llms.txt robots.txt _deploy/public/
+          cp -R assets blog css js _deploy/public/
+          cp -R functions _deploy/functions
+          for f in index.html events.html contact.html about.html 404.html _routes.json; do
+            test -f "_deploy/public/$f" || { echo "missing $f"; exit 1; }
+          done
+          ls _deploy/public
+
+      - name: Deploy to Cloudflare Pages
+        working-directory: _deploy
+        run: npx wrangler@latest pages deploy public --project-name=socialmate --branch=main --commit-dirty=true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_TOKEN_SOCIALMATE }}
           CLOUDFLARE_ACCOUNT_ID: fbd93412906e1405f1b4aa34891870bb
