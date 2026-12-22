@@ -13,20 +13,23 @@ jobs:
 
       # Deploy ONLY public files. Deploying "." publishes README.md, deploy.sh,
       # wrangler.toml and the function source code.
+      # Build OUTSIDE the checkout: inside it, wrangler picks up the repo's
+      # wrangler.toml and the Function fails with 'No such module "node:stream"'.
       - name: Build public-only folder
         run: |
           set -e
-          mkdir -p _deploy/public
-          cp 404.html _redirects _routes.json *.html blog-posts.json jobs-openings.json llms.txt robots.txt _deploy/public/
-          cp -R assets blog css js _deploy/public/
-          cp -R functions _deploy/functions
+          D="$RUNNER_TEMP/site"
+          mkdir -p "$D/public"
+          cp 404.html _redirects _routes.json *.html blog-posts.json jobs-openings.json llms.txt robots.txt "$D/public/"
+          cp -R assets blog css js "$D/public/"
+          cp -R functions "$D/functions"
           for f in index.html events.html contact.html about.html 404.html _routes.json; do
-            test -f "_deploy/public/$f" || { echo "missing $f"; exit 1; }
+            test -f "$D/public/$f" || { echo "missing $f"; exit 1; }
           done
-          ls _deploy/public
+          ls "$D/public"
 
       - name: Deploy to Cloudflare Pages
-        working-directory: _deploy
+        working-directory: ${{ runner.temp }}/site
         run: npx wrangler@latest pages deploy public --project-name=socialmate --branch=main --commit-dirty=true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_TOKEN_SOCIALMATE }}
