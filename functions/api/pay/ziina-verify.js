@@ -26,22 +26,22 @@ export async function onRequest({ request, env }) {
     });
     data = await res.json().catch(() => ({}));
   } catch (e) {
-    return json({ error: 'Could not reach the payment provider. Please refresh in a moment.' }, 502);
+    return json({ error: 'Could not reach the payment provider. Please refresh in a moment.' }, 503);
   }
   if (res.status === 404) return json({ error: 'Payment not found' }, 404);
   if (!res.ok) {
     console.error('[ziina] verify failed', res.status, JSON.stringify(data).slice(0, 500));
-    return json({ error: 'Could not check the payment right now. Please refresh in a moment.' }, 502);
+    return json({ error: 'Could not check the payment right now. Please refresh in a moment.' }, 503);
   }
 
   const message = String(data.message || '');
-  const refMatch = message.match(/\[sm-ref:(SM-[0-9A-F-]+)\]/);
+  const refMatch = message.match(/^(SM-\d{6}-[0-9A-F]{6})/);
   const status = String(data.status || '').toLowerCase();
   return json({
     status,
     paid: status === 'completed',
     amount_aed: Number.isFinite(Number(data.amount)) ? Number(data.amount) / 100 : null,
     ref: refMatch ? refMatch[1] : null,
-    test: data.test === true || message.includes('[sm-test]'),
+    test: data.test === true || /^SM-\d{6}-[0-9A-F]{6} TEST\b/.test(message),
   });
 }

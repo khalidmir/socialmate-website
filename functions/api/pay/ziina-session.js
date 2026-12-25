@@ -16,7 +16,7 @@ const json = (obj, status = 200) =>
   });
 
 const clean = (v, max) =>
-  String(v || '').replace(/[^\x20-\x7e]/g, ' ').replace(/[\[\]|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  String(v || '').replace(/[^\x20-\x7e]/g, ' ').replace(/[|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
 function allowedOrigin(origin) {
   if (!origin) return false;
@@ -58,42 +58,51 @@ export async function onRequest({ request, env }) {
 
   const ref = makeRef();
   const origin = new URL(request.url).origin;
-  const message = [
-    `Social Mate: ${purpose}`,
-    name,
-    email,
-    phone,
-    `[sm-ref:${ref}]`,
-    test ? '[sm-test]' : '',
-  ].filter(Boolean).join(' | ').slice(0, 500);
+  // Ziina caps `message` at an undocumented short length (a ~70 char message was
+  // rejected with MESSAGE_LENGTH_INVALID on 2026-12-25). Try the fullest version
+  // first and fall back to shorter ones. The reference always leads, so the
+  // Ziina app and ziina-verify can always find it. "TEST" marks test payments.
+  const tag = test ? `${ref} TEST` : ref;
+  const messages = [
+    `${tag} ${purpose} | ${name} | ${email}${phone ? ' | ' + phone : ''}`,
+    `${tag} ${purpose} | ${name}`,
+    `${tag} ${name}`,
+    tag,
+  ];
 
-  const payload = {
+  const base = {
     amount: Math.round(amount * 100),
     currency_code: 'AED',
-    message,
     success_url: `${origin}/pay-success.html?ref=${ref}&pi={PAYMENT_INTENT_ID}`,
     cancel_url: `${origin}/pay.html?cancelled=1`,
-    failure_url: `${origin}/pay-success.html?ref=${ref}&pi={PAYMENT_INTENT_ID}&failed=1`,
+    failure_url: `${origin}/pay-success.html?ref=${ref}&failed=1`,
     test,
     transaction_source: 'directApi',
   };
 
   let res, data;
-  try {
-    res = await fetch(`${ZIINA_BASE}/payment_intent`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.ZIINA_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    data = await res.json().catch(() => ({}));
-  } catch (e) {
-    console.error('[ziina] create network error', e && e.message);
-    return json({ error: 'Card payment is unavailable right now. Please try again shortly.' }, 502);
+  for (let i = 0; i < messages.length; i++) {
+    try {
+      res = await fetch(`${ZIINA_BASE}/payment_intent`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.ZIINA_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...base, message: messages[i] }),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (e) {
+      console.error('[ziina] create network error', e && e.message);
+      return json({ error: 'Card payment is unavailable right now. Please try again shortly.' }, 503);
+    }
+    if (res.ok || !data || data.code !== 'MESSAGE_LENGTH_INVALID') {
+      if (res.ok) console.log('[ziina] created with message tier', i, 'length', messages[i].length);
+      break;
+    }
   }
 
+  // 503 not 502: Cloudflare replaces a Function's 502 body with its own page.
   if (!res.ok || !data || !data.redirect_url || !data.id) {
     console.error('[ziina] create failed', res.status, JSON.stringify(data).slice(0, 1000));
-    return json({ error: 'Card payment is unavailable right now. Please try again shortly.' }, 502);
+    return json({ error: 'Card payment is unavailable right now. Please try again shortly.' }, 503);
   }
 
   return json({ redirect_url: data.redirect_url, payment_intent_id: data.id, ref });
