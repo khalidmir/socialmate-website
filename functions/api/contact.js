@@ -61,12 +61,30 @@ function _b64urlEncode(buffer) {
   return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
+// Escapes user input before it goes into email HTML.
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Header values must be one line: a CR/LF in a name could inject extra headers (e.g. Bcc).
+function oneLine(value) {
+  return String(value).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 200);
+}
+
+// RFC 2047 encoded subject so non-ASCII names arrive intact.
+function encodeSubject(subject) {
+  const bytes = new TextEncoder().encode(oneLine(subject));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return `=?UTF-8?B?${btoa(bin)}?=`;
+}
+
 function _buildRfc822(from, fromName, to, subject, html) {
   const boundary = 'boundary_' + Date.now();
   const headers = [
     `From: ${fromName} <${from}>`,
     `To: ${to}`,
-    `Subject: ${subject}`,
+    `Subject: ${encodeSubject(subject)}`,
     'MIME-Version: 1.0',
     `Content-Type: multipart/alternative; boundary="${boundary}"`,
     'Content-Transfer-Encoding: 7bit',
@@ -149,6 +167,17 @@ export async function onRequest(context) {
 
     const isNewsletter = inquiryType === 'Newsletter Subscription';
 
+    // Escaped copies for the HTML emails
+    const h = {
+      name: escapeHtml(name),
+      email: escapeHtml(email),
+      phone: escapeHtml(phone),
+      company: escapeHtml(company),
+      inquiryType: escapeHtml(inquiryType),
+      message: escapeHtml(message),
+      firstName: escapeHtml(name.split(' ')[0]),
+    };
+
     // Build email to admin
     const adminHtml = `
 <!DOCTYPE html>
@@ -173,21 +202,21 @@ export async function onRequest(context) {
     <div class="content">
       <div class="field">
         <div class="label">Name</div>
-        <div class="value">${name}</div>
+        <div class="value">${h.name}</div>
       </div>
       <div class="field">
         <div class="label">Email</div>
-        <div class="value"><a href="mailto:${email}">${email}</a></div>
+        <div class="value"><a href="mailto:${h.email}">${h.email}</a></div>
       </div>
-      ${phone ? `<div class="field"><div class="label">Phone</div><div class="value">${phone}</div></div>` : ''}
-      ${company ? `<div class="field"><div class="label">Company</div><div class="value">${company}</div></div>` : ''}
+      ${phone ? `<div class="field"><div class="label">Phone</div><div class="value">${h.phone}</div></div>` : ''}
+      ${company ? `<div class="field"><div class="label">Company</div><div class="value">${h.company}</div></div>` : ''}
       <div class="field">
         <div class="label">Inquiry Type</div>
-        <div class="value">${inquiryType}</div>
+        <div class="value">${h.inquiryType}</div>
       </div>
       <div class="field">
         <div class="label">Message</div>
-        <div class="value" style="white-space: pre-wrap; background: white; padding: 10px; border-radius: 4px;">${message}</div>
+        <div class="value" style="white-space: pre-wrap; background: white; padding: 10px; border-radius: 4px;">${h.message}</div>
       </div>
       <div class="field" style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #ddd; font-size: 0.9em; color: #777;">
         <p>This message was sent from the Social Mate contact form.</p>
@@ -220,13 +249,13 @@ export async function onRequest(context) {
       ${isNewsletter
         ? `<p>Hi,</p>
       <p>Thank you for subscribing to Social Mate event updates. We will email you when new networking events in Dubai are announced. To unsubscribe at any time, reply to info@mail.socialmate.org with "Unsubscribe".</p>`
-        : `<p>Hi ${name.split(' ')[0]},</p>
+        : `<p>Hi ${h.firstName},</p>
       <p>We've received your inquiry and appreciate you reaching out to Social Mate. Our team will review your message and get back to you within 24 business hours.</p>`}
       <p><strong>Your message details:</strong></p>
       <ul>
-        <li><strong>Inquiry Type:</strong> ${inquiryType}</li>
-        ${company ? `<li><strong>Company:</strong> ${company}</li>` : ''}
-        ${phone ? `<li><strong>Phone:</strong> ${phone}</li>` : ''}
+        <li><strong>Inquiry Type:</strong> ${h.inquiryType}</li>
+        ${company ? `<li><strong>Company:</strong> ${h.company}</li>` : ''}
+        ${phone ? `<li><strong>Phone:</strong> ${h.phone}</li>` : ''}
       </ul>
       <p>In the meantime, feel free to explore our website or follow us on social media for updates on upcoming events and opportunities.</p>
       <p>Best regards,<br><strong>Social Mate Events UAE Team</strong><br>Dubai, United Arab Emirates</p>
@@ -250,7 +279,7 @@ export async function onRequest(context) {
     // Send email to admin
     await sendViaGmail(env, {
       to: 'info@mail.socialmate.org',
-      subject: `New Contact Form: ${inquiryType} from ${name}`,
+      subject: `New Contact Form: ${oneLine(inquiryType)} from ${oneLine(name)}`,
       html: adminHtml,
     });
 

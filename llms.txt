@@ -1,131 +1,40 @@
-# Social Mate - Professional Networking & Events Platform
+# Social Mate
 
-## Official Website
-https://socialmate.org
+> Social Mate is a Dubai-based events and professional networking company. It plans business networking meetups, startup showcases, conferences, exhibitions, corporate events and brand activations for entrepreneurs, business owners, professionals and companies in Dubai and the United Arab Emirates.
 
-## Business Overview
-Social Mate is a Dubai-based events and professional networking platform connecting entrepreneurs, business owners, professionals, investors, and corporate leaders through curated networking experiences and corporate events in Dubai and the United Arab Emirates.
+- Website: https://socialmate.org/
+- Location: Dubai, United Arab Emirates
+- Email: info@mail.socialmate.org
+- Event status: the first public event calendar is being scheduled. Confirmed events are listed on https://socialmate.org/events with date, venue and registration details. Until then, people can register interest through https://socialmate.org/contact.
 
-## Main Service Categories
+## Main pages
 
-### Events & Networking
-- Professional networking events
-- Startup meetups and founder networks
-- Business conferences and summits
-- Industry-specific meetups
-- After-work networking receptions
-- Business breakfast and lunch events
-- Speed networking sessions
-- Community meetups
-- Brand activations
-- Corporate events
-- Exhibitions and expos
+- [Events](https://socialmate.org/events): event calendar and FAQ about Social Mate events (formats, who attends, pricing, registration).
+- [Networking](https://socialmate.org/networking): the networking formats Social Mate runs for founders, business owners and professionals.
+- [Services](https://socialmate.org/services): event planning and management for companies: business networking events, conferences and summits, exhibitions and expos, corporate events, community meetups and brand activations.
+- [About](https://socialmate.org/about): who Social Mate is and how it plans events.
+- [Contact](https://socialmate.org/contact): enquiry form for event planning, partnerships, sponsorship and event registration interest.
+- [Careers](https://socialmate.org/careers): part-time, performance-based roles (Event Sales Representative; Sponsorship & Partnerships Assistant). Applications go through Joblancer: https://joblancer.app/c/socialmate
 
-### Geographic Focus
-- Primary: Dubai, United Arab Emirates
-- Secondary: Abu Dhabi, Sharjah, and broader UAE region
+## Guides
 
-### Target Audience
-- Entrepreneurs and startup founders
-- Business owners and executives
-- Corporate professionals
-- Investors and venture capitalists
-- Freelancers and consultants
-- Industry leaders
-- International business visitors
+- [Choosing a Networking Community in Dubai and the UAE](https://socialmate.org/blog/networking-community-dubai-uae): how to judge a professional networking community, online or in person.
+- [Business Networking in Dubai for Owners Who Want Results](https://socialmate.org/blog/business-owner-networking-dubai): practical networking for business owners who want referrals, partners and clients.
+- [Start-Up Events in Dubai: How to Choose the Right Ones](https://socialmate.org/blog/startup-events-dubai-guide): how founders can pick start-up events that bring investors, partners and customers.
 
-## Key Pages
+## Policies
 
-### Homepage
-https://socialmate.org/
+- [Privacy Policy](https://socialmate.org/privacy)
+- [Terms & Conditions](https://socialmate.org/terms)
+- [Cookie Policy](https://socialmate.org/cookies)
+- [Cancellation & Refund Policy](https://socialmate.org/refund-policy)
 
-Discover meaningful connections, inspiring events, and unforgettable experiences through Social Mate's professional networking platform.
+## Social profiles
 
-### Events
-https://socialmate.org/events.html
-
-Browse upcoming business networking events, conferences, and startup meetups in Dubai. Register for professional events designed to create meaningful connections.
-
-### Networking
-https://socialmate.org/networking.html
-
-Explore professional networking experiences designed for entrepreneurs, business owners, professionals, and investors in Dubai and the UAE.
-
-### Services
-https://socialmate.org/services.html
-
-Comprehensive event planning, management, and coordination services including business networking events, conferences, exhibitions, and corporate events in Dubai.
-
-### About
-https://socialmate.org/about.html
-
-Learn about Social Mate's mission, values, and approach to creating meaningful professional connections and world-class networking experiences.
-
-### Contact
-https://socialmate.org/contact.html
-
-Get in touch with Social Mate to plan your event, discuss partnerships, or learn about networking opportunities in Dubai.
-
-### Blog & Resources
-https://socialmate.org/blog.html
-
-Expert insights, professional networking tips, event planning guides, and business community trends in Dubai. Blog content includes articles on networking strategies, event ROI measurement, market trends, and corporate event planning.
-
-**Dynamic Blog Content:**
-Blog posts are stored in /blog-posts.json and automatically included in the XML sitemap at https://socialmate.org/sitemap.xml. New posts are automatically indexed when added to the data source. Individual blog posts are accessible at https://socialmate.org/blog/{post-slug}.html
-
-### Careers
-https://socialmate.org/careers.html
-
-Sales jobs in UAE and part-time jobs in Dubai at Social Mate. Current openings: Event Sales Representative and Sponsorship & Partnerships Assistant, both part-time and performance-based, with applications through Joblancer at https://joblancer.app/c/socialmate.
-
-**Job Listings:**
-Job listing pages are served at /jobs/{job-id}.html and are included in the XML sitemap. Open sales roles are listed on the careers page. Applications for sales roles are handled through Joblancer.
-
-## Key Topics & Keywords
-
-- Business networking Dubai
-- Professional networking events UAE
-- Startup events and meetups Dubai
-- Corporate event planning and management
-- Business conferences Dubai
-- Professional community building
-- Entrepreneur networking
-- Investor networking
-- Industry meetups
-
-## Company Information
-
-**Location:** Dubai, United Arab Emirates
-
-**Social Media:**
 - LinkedIn: https://linkedin.com/company/socialmateevents
 - Instagram: https://www.instagram.com/socialmateuae
 - Facebook: https://www.facebook.com/SocialMateUAE
 
-**Brand Partners:**
-Powered by Kreative Minds (https://kreativeminds.ae)
+## Optional
 
-## Dynamic Content & Sitemap
-
-**Dynamic XML Sitemap:**
-The sitemap at https://socialmate.org/sitemap.xml is generated on each request (cached for one hour) and includes:
-- Core pages: homepage, events, networking, services, blog, careers, about, contact, privacy, terms, cookies
-- Blog posts from /blog-posts.json
-- Job listings from /jobs-openings.json
-
-Each entry has a lastmod date, a changefreq and a priority. If a data file cannot be read, the sitemap still lists the core pages.
-
-When new blog posts are added to /blog-posts.json, they appear in:
-- The blog listing page (/blog.html)
-- The XML sitemap (/sitemap.xml)
-
-## Content Quality & Accuracy
-
-Event details are published on the events page (https://socialmate.org/events.html). For current dates and registration, check that page or contact Social Mate. The platform connects real professionals and businesses seeking meaningful networking opportunities in Dubai and the UAE. Blog content provides genuine insights from professional networking experts and event industry professionals.
-
-## Privacy & Legal
-
-- Privacy Policy: https://socialmate.org/privacy.html
-- Terms & Conditions: https://socialmate.org/terms.html
-- Cookie Policy: https://socialmate.org/cookies.html
+- [Sitemap](https://socialmate.org/sitemap.xml)

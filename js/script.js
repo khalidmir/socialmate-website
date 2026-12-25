@@ -1,63 +1,109 @@
-// Social Mate Events UAE - Interactive Features
+// Social Mate - site interactions
 
-// Header scroll effect
-window.addEventListener('scroll', function() {
-  const header = document.querySelector('header');
-  if (window.scrollY > 50) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
-  }
-});
+// Header shadow once the page scrolls
+(function () {
+  var header = document.querySelector('header');
+  if (!header) return;
+  var onScroll = function () {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
 
-// Mobile Navigation
-document.addEventListener('DOMContentLoaded', function() {
-  const hamburger = document.querySelector('.hamburger');
-  const navMenu = document.querySelector('.nav-menu');
+document.addEventListener('DOMContentLoaded', function () {
+  initNavigation();
+  markCurrentPage();
+  preselectInquiryType();
 
-  if (hamburger) {
-    hamburger.addEventListener('click', function() {
-      hamburger.classList.toggle('active');
-      navMenu.classList.toggle('active');
-    });
-  }
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) contactForm.addEventListener('submit', handleFormSubmit);
 
-  // Close menu when link is clicked
-  const navLinks = document.querySelectorAll('.nav-menu a');
-  navLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      hamburger.classList.remove('active');
-      navMenu.classList.remove('active');
-    });
+  document.querySelectorAll('#newsletter-form').forEach(function (form) {
+    form.addEventListener('submit', handleNewsletterSubmit);
   });
 
-  // Form validation and submission
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', handleFormSubmit);
-  }
-
-  const newsletterForm = document.getElementById('newsletter-form');
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', handleNewsletterSubmit);
-  }
-
-  // Add fade-in animations on scroll
-  observeElements();
+  var yearElement = document.getElementById('current-year');
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
 });
 
-// Form submission handler
+// Mobile navigation
+function initNavigation() {
+  var hamburger = document.querySelector('.hamburger');
+  var navMenu = document.querySelector('.nav-menu');
+  if (!hamburger || !navMenu) return;
+
+  var setOpen = function (open) {
+    hamburger.classList.toggle('active', open);
+    navMenu.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  hamburger.addEventListener('click', function () {
+    setOpen(!navMenu.classList.contains('active'));
+  });
+
+  navMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setOpen(false); });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+      setOpen(false);
+      hamburger.focus();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 1024) setOpen(false);
+  });
+}
+
+// aria-current on the nav link for this page
+function normalizePath(path) {
+  path = path.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  if (path.length > 1) path = path.replace(/\/$/, '');
+  return path || '/';
+}
+
+function markCurrentPage() {
+  var here = normalizePath(window.location.pathname);
+  document.querySelectorAll('.nav-menu a').forEach(function (link) {
+    var target = normalizePath(new URL(link.getAttribute('href'), window.location.origin).pathname);
+    var match = target === here || (target === '/blog' && here.indexOf('/blog/') === 0);
+    if (match && !link.classList.contains('nav-cta')) link.setAttribute('aria-current', 'page');
+  });
+}
+
+// /contact?type=event etc. preselects the inquiry type
+function preselectInquiryType() {
+  var select = document.getElementById('inquiry-type');
+  if (!select) return;
+  var type = new URLSearchParams(window.location.search).get('type');
+  if (!type) return;
+  var map = { event: 'event-interest', planning: 'event-planning', partner: 'partnership', sponsor: 'sponsorship' };
+  var value = map[type] || type;
+  var option = select.querySelector('option[value="' + CSS.escape(value) + '"]');
+  if (option) select.value = value;
+}
+
+// Contact form
 async function handleFormSubmit(e) {
   e.preventDefault();
 
-  const form = e.target;
-  const formData = new FormData(form);
-
-  // Basic validation
-  const name = formData.get('name');
-  const email = formData.get('email');
-  const message = formData.get('message');
-  const inquiryType = formData.get('inquiry_type');
+  var form = e.target;
+  var formData = new FormData(form);
+  var name = formData.get('name');
+  var email = formData.get('email');
+  var message = formData.get('message');
+  var inquiryType = formData.get('inquiry_type');
 
   if (!name || !email || !message || !inquiryType) {
     showFormMessage(form, 'Please fill in all required fields.', 'error');
@@ -69,19 +115,14 @@ async function handleFormSubmit(e) {
     return;
   }
 
-  // Show loading state
-  const submitBtn = form.querySelector('#submit-btn');
-  const originalText = submitBtn.textContent;
+  var submitBtn = form.querySelector('#submit-btn');
+  var originalText = submitBtn.textContent;
   submitBtn.textContent = 'Sending...';
   submitBtn.disabled = true;
 
   try {
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      body: formData,
-    });
-
-    const data = await response.json();
+    var response = await fetch('/api/contact', { method: 'POST', body: formData });
+    var data = await response.json().catch(function () { return {}; });
 
     if (response.ok) {
       showFormMessage(form, data.message || 'Thank you! Your message has been sent.', 'success');
@@ -98,141 +139,80 @@ async function handleFormSubmit(e) {
   }
 }
 
-// Newsletter form submission
+// Newsletter form
 function handleNewsletterSubmit(e) {
   e.preventDefault();
 
-  const form = e.target;
-  const email = form.querySelector('input[type="email"]').value;
+  var form = e.target;
+  var input = form.querySelector('input[type="email"]');
+  var email = input.value.trim();
 
   if (!isValidEmail(email)) {
-    alert('Please enter a valid email address.');
+    showNewsletterMessage(form, 'Please enter a valid email address.', false);
+    input.focus();
     return;
   }
 
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const originalText = submitBtn.textContent;
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var originalText = submitBtn.textContent;
   submitBtn.textContent = 'Subscribing...';
   submitBtn.disabled = true;
 
-  const payload = new FormData();
+  var payload = new FormData();
   payload.append('name', 'Newsletter subscriber');
   payload.append('email', email);
   payload.append('inquiry_type', 'Newsletter Subscription');
   payload.append('message', 'Please add this email address to the Social Mate event updates list.');
 
   fetch('/api/contact', { method: 'POST', body: payload })
-    .then(response => {
+    .then(function (response) {
       showNewsletterMessage(form, response.ok
         ? 'Thank you for subscribing! Please check your inbox for a confirmation email.'
         : 'Sorry, we could not subscribe you right now. Please try again or contact us.', response.ok);
       if (response.ok) form.reset();
     })
-    .catch(() => {
+    .catch(function () {
       showNewsletterMessage(form, 'Sorry, we could not subscribe you right now. Please try again or contact us.', false);
     })
-    .finally(() => {
+    .finally(function () {
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
     });
 }
 
-// Newsletter result message
 function showNewsletterMessage(form, text, ok) {
-  const msg = document.createElement('div');
-  msg.className = ok ? 'success-message' : 'error-message';
-  msg.style.cssText = `
-    background: ${ok ? '#10b981' : '#ef4444'};
-    color: white;
-    padding: 1rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    animation: fadeInUp 0.3s ease-out;
-  `;
+  var existing = form.parentNode.querySelector('.newsletter-message');
+  if (existing) existing.remove();
+
+  var msg = document.createElement('div');
+  msg.className = 'form-message newsletter-message ' + (ok ? 'is-success success-message' : 'is-error error-message');
+  msg.setAttribute('role', ok ? 'status' : 'alert');
   msg.textContent = text;
   form.parentNode.insertBefore(msg, form);
 
-  setTimeout(() => {
-    msg.style.animation = 'fadeOut 0.3s ease-out';
-    setTimeout(() => msg.remove(), 300);
-  }, 5000);
+  setTimeout(function () { msg.remove(); }, 8000);
 }
 
-// Email validation
 function isValidEmail(email) {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// Show form message
-function showFormMessage(form, message, type = 'success') {
-  const messageEl = form.querySelector('#form-message');
-  const bgColor = type === 'success' ? '#10b981' : '#ef4444';
-  const textColor = 'white';
+function showFormMessage(form, message, type) {
+  type = type || 'success';
+  var messageEl = form.querySelector('#form-message');
+  if (!messageEl) return;
 
+  messageEl.removeAttribute('style');
+  messageEl.className = 'form-message ' + (type === 'success' ? 'is-success' : 'is-error');
   messageEl.textContent = message;
-  messageEl.style.cssText = `
-    background: ${bgColor};
-    color: ${textColor};
-    display: block;
-    padding: 1rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    animation: fadeInUp 0.3s ease-out;
-  `;
+  messageEl.style.display = 'block';
 
   if (type === 'success') {
-    setTimeout(() => {
-      messageEl.style.animation = 'fadeOut 0.3s ease-out';
-      setTimeout(() => {
-        messageEl.style.display = 'none';
-        messageEl.style.animation = '';
-      }, 300);
-    }, 4000);
+    setTimeout(function () { messageEl.style.display = 'none'; }, 8000);
   }
 }
 
-// Show success message (legacy, kept for backward compatibility)
+// Legacy helper, kept for compatibility
 function showSuccessMessage(form) {
   showFormMessage(form, 'Thank you! We\'ll be in touch soon.', 'success');
 }
-
-// Intersection Observer for fade-in animations
-function observeElements() {
-  const options = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-in-up');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, options);
-
-  document.querySelectorAll('.card, .feature-item, .testimonial').forEach(el => {
-    observer.observe(el);
-  });
-}
-
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-});
-
-// Add year to copyright
-document.addEventListener('DOMContentLoaded', function() {
-  const yearElement = document.getElementById('current-year');
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-});

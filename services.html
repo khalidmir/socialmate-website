@@ -8,7 +8,7 @@
 
   <meta property="og:title" content="Services | Social Mate Events UAE">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://socialmate.org/services.html">
+  <meta property="og:url" content="https://socialmate.org/services">
   <meta property="og:image" content="https://socialmate.org/assets/images/og-image.jpg">
 
   <!-- Twitter Card -->
@@ -16,7 +16,7 @@
   <meta name="twitter:title" content="Services | Social Mate Events UAE">
   <meta name="twitter:description" content="Professional event planning, corporate events, conferences, exhibitions, and brand activations in Dubai.">
 
-  <link rel="canonical" href="https://socialmate.org/services.html">
+  <link rel="canonical" href="https://socialmate.org/services">
 
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://socialmate.org/services.html"
+        "item": "https://socialmate.org/services"
       }
     ]
   }
@@ -59,7 +59,8 @@
       "addressCountry": "AE"
     },
     "url": "https://socialmate.org",
-    "telephone": "",
+    "email": "info@mail.socialmate.org",
+      "parentOrganization": { "@id": "https://socialmate.org/#organization" },
     "areaServed": {
       "@type": "GeoShape",
       "areaIncluded": ["Dubai", "Abu Dhabi", "Sharjah", "United Arab Emirates"]
@@ -77,32 +78,33 @@
 </head>
 <body>
   <!-- Navigation -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
-    <nav class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
-      <div class="logo">
-        <a href="/">
-          <img src="/assets/images/logo.png" alt="Social Mate Logo" style="height: 50px; width: auto;">
-        </a>
-      </div>
+    <nav class="container" aria-label="Main">
+      <a href="/" class="logo" aria-label="Social Mate home">
+        <img decoding="async" src="/assets/images/logo.png" alt="Social Mate" width="500" height="150">
+      </a>
 
-      <ul class="nav-menu" style="list-style: none; display: flex; gap: 2.5rem;">
+      <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="primary-menu">
         <li><a href="/">Home</a></li>
-        <li><a href="/events.html">Events</a></li>
-        <li><a href="/networking.html">Networking</a></li>
-        <li><a href="/services.html">Services</a></li>
-        <li><a href="/blog.html">Blog</a></li>
-        <li><a href="/careers.html">Careers</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html" class="nav-cta">Get in Touch</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/networking">Networking</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/careers">Careers</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact" class="nav-cta">Get in Touch</a></li>
       </ul>
-
-      <div class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
     </nav>
   </header>
+
+  <main id="main">
 
   <!-- Hero Section -->
   <section class="hero" style="padding: 4rem 2rem;">
@@ -125,7 +127,7 @@
       <div class="grid-3-fixed" style="margin-bottom: 3rem;">
         <!-- Business Networking Events -->
         <div class="card">
-          <img src="/assets/images/socialmate-rooftop-lounge-sunset.jpg" alt="Professional networking at rooftop lounge" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
+          <img decoding="async" loading="lazy" width="1200" height="675" src="/assets/images/socialmate-rooftop-lounge-sunset.jpg" alt="Professional networking at rooftop lounge" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
           <h3>Business Networking Events</h3>
           <p>We design and execute professional networking events that bring together decision-makers, entrepreneurs, and business leaders. Each event is carefully structured to facilitate genuine connections and valuable business discussions.</p>
           <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
@@ -137,12 +139,12 @@
               <li><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display: inline-block; margin-right: 8px; vertical-align: -2px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Follow-up coordination</li>
             </ul>
           </div>
-          <a href="/contact.html?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
+          <a href="/contact?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
         </div>
 
         <!-- Conferences & Summits -->
         <div class="card">
-          <img src="/assets/images/socialmate-rooftop-conference-burj.jpg" alt="Professional conference with Burj Khalifa view" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
+          <img decoding="async" loading="lazy" width="1200" height="675" src="/assets/images/socialmate-rooftop-conference-burj.jpg" alt="Professional conference with Burj Khalifa view" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
           <h3>Conferences & Summits</h3>
           <p>From intimate professional summits to large-scale industry conferences, we handle every detail. Our team manages speaker coordination, content development, technical production, and attendee engagement to create impactful learning experiences.</p>
           <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
@@ -154,12 +156,12 @@
               <li><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display: inline-block; margin-right: 8px; vertical-align: -2px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Attendee experience</li>
             </ul>
           </div>
-          <a href="/contact.html?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
+          <a href="/contact?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
         </div>
 
         <!-- Exhibitions & Expos -->
         <div class="card">
-          <img src="/assets/images/socialmate-event-group-2.jpg" alt="Exhibition and expo event" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
+          <img decoding="async" loading="lazy" width="1110" height="714" src="/assets/images/socialmate-event-group-2.jpg" alt="Exhibition and expo event" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
           <h3>Exhibitions & Expos</h3>
           <p>Create powerful brand presence and generate leads through professionally managed exhibitions and trade shows. We handle booth design, exhibitor coordination, visitor engagement, and lead management throughout the event.</p>
           <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
@@ -171,12 +173,12 @@
               <li><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display: inline-block; margin-right: 8px; vertical-align: -2px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Lead capture & management</li>
             </ul>
           </div>
-          <a href="/contact.html?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
+          <a href="/contact?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
         </div>
 
         <!-- Corporate Events -->
         <div class="card">
-          <img src="/assets/images/socialmate-networking-bar.jpg" alt="Corporate event celebration" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
+          <img decoding="async" loading="lazy" width="1072" height="602" src="/assets/images/socialmate-networking-bar.jpg" alt="Corporate event celebration" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
           <h3>Corporate Events</h3>
           <p>Professional planning and execution for company launches, annual meetings, team events, and corporate celebrations. We create memorable experiences that strengthen company culture and achieve your business objectives.</p>
           <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
@@ -188,12 +190,12 @@
               <li><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display: inline-block; margin-right: 8px; vertical-align: -2px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Day-of execution</li>
             </ul>
           </div>
-          <a href="/contact.html?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
+          <a href="/contact?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
         </div>
 
         <!-- Community Meetups -->
         <div class="card">
-          <img src="/assets/images/socialmate-event-group-1.jpg" alt="Community meetup" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
+          <img decoding="async" loading="lazy" width="1178" height="778" src="/assets/images/socialmate-event-group-1.jpg" alt="Community meetup" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
           <h3>Community Meetups</h3>
           <p>Build and nurture communities around shared interests. We create regular meetup experiences that keep your community engaged, connected, and growing over time with consistent, valuable interactions.</p>
           <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
@@ -205,12 +207,12 @@
               <li><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display: inline-block; margin-right: 8px; vertical-align: -2px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Growth & retention</li>
             </ul>
           </div>
-          <a href="/contact.html?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
+          <a href="/contact?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
         </div>
 
         <!-- Brand Activations -->
         <div class="card">
-          <img src="/assets/images/socialmate-networking-bar.jpg" alt="Brand activation experience" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
+          <img decoding="async" loading="lazy" width="1072" height="602" src="/assets/images/socialmate-networking-bar.jpg" alt="Brand activation experience" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
           <h3>Brand Activations</h3>
           <p>Create engaging brand experiences that connect your audience with your story. From product launches to experiential marketing, we design activations that generate buzz, engagement, and brand loyalty.</p>
           <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
@@ -222,7 +224,7 @@
               <li><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display: inline-block; margin-right: 8px; vertical-align: -2px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Results tracking</li>
             </ul>
           </div>
-          <a href="/contact.html?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
+          <a href="/contact?type=service-inquiry" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Inquire</a>
         </div>
       </div>
     </div>
@@ -270,70 +272,68 @@
       <div class="cta-section">
         <h2>Let's Plan Your Next Event</h2>
         <p>Tell us about your event needs, and let's create something worth connecting over.</p>
-        <a href="/contact.html?type=event" class="btn" style="background: white; color: var(--accent-coral); margin-top: 1.5rem;">Start Planning</a>
+        <a href="/contact?type=event" class="btn" style="background: white; color: var(--accent-coral); margin-top: 1.5rem;">Start Planning</a>
       </div>
     </div>
   </section>
+  </main>
+
 
   <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-content">
         <div class="footer-section">
-          <h4>Social Mate</h4>
-          <p style="font-size: 0.9rem; color: var(--text-secondary);">Premium events and networking experiences connecting professionals and entrepreneurs across Dubai and the UAE.</p>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem;">📍 Dubai, United Arab Emirates</p>
+          <span class="footer-title">Social Mate</span>
+          <p>Business networking events, conferences and corporate event services for professionals and entrepreneurs in Dubai and the UAE.</p>
+          <p>Dubai, United Arab Emirates<br><a href="mailto:info@mail.socialmate.org">info@mail.socialmate.org</a></p>
         </div>
 
         <div class="footer-section">
-          <h4>Quick Links</h4>
+          <span class="footer-title">Explore</span>
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/events.html">Events</a></li>
-            <li><a href="/networking.html">Networking</a></li>
-            <li><a href="/services.html">Services</a></li>
-            <li><a href="/about.html">About</a></li>
-            <li><a href="/contact.html">Contact</a></li>
-            <li><a href="/pay.html">Make a Payment</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/networking">Networking</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/careers">Careers</a></li>
           </ul>
         </div>
 
         <div class="footer-section">
-          <h4>Follow Us</h4>
-          <div class="social-links">
-            <a href="https://linkedin.com/company/socialmateevents" target="_blank" title="LinkedIn">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
+          <span class="footer-title">Company</span>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/pay">Make a Payment</a></li>
+          </ul>
+          <div class="social-links" style="margin-top: 1rem;">
+            <a href="https://linkedin.com/company/socialmateevents" target="_blank" rel="noopener" aria-label="Social Mate on LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
-            <a href="https://www.instagram.com/socialmateuae" target="_blank" title="Instagram">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
-                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
-              </svg>
+            <a href="https://www.instagram.com/socialmateuae" target="_blank" rel="noopener" aria-label="Social Mate on Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
             </a>
-            <a href="https://www.facebook.com/SocialMateUAE" target="_blank" title="Facebook">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
+            <a href="https://www.facebook.com/SocialMateUAE" target="_blank" rel="noopener" aria-label="Social Mate on Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
           </div>
         </div>
 
         <div class="footer-section">
-          <h4>Legal</h4>
+          <span class="footer-title">Legal</span>
           <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms & Conditions</a></li>
-            <li><a href="/cookies.html">Cookie Policy</a></li>
-            <li><a href="/refund-policy.html">Cancellation &amp; Refund Policy</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms &amp; Conditions</a></li>
+            <li><a href="/cookies">Cookie Policy</a></li>
+            <li><a href="/refund-policy">Cancellation &amp; Refund Policy</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© <span id="current-year">2026</span> <a href="/" style="color: inherit; text-decoration: none;">Social Mate</a>. All rights reserved. | Connecting People. Creating Opportunities. | Powered by <a href="https://kreativeminds.ae" target="_blank" style="color: inherit; text-decoration: none;">Kreative Minds</a></p>
+        <p>&copy; <span id="current-year">2026</span> Social Mate. All rights reserved.</p>
+        <p>Powered by <a href="https://kreativeminds.ae" target="_blank" rel="noopener">Kreative Minds</a></p>
       </div>
     </div>
   </footer>
