@@ -3,6 +3,7 @@
 > Social Mate is a Dubai-based events and professional networking company. It plans business networking meetups, startup showcases, conferences, exhibitions, corporate events and brand activations for entrepreneurs, business owners, professionals and companies in Dubai and the United Arab Emirates.
 
 - Website: https://socialmate.org/
+- Legal name: SocialMate Events (Dubai Mainland trade licence no. 1660035)
 - Location: Dubai, United Arab Emirates
 - Email: info@mail.socialmate.org
 - Event status: the first public event calendar is being scheduled. Confirmed events are listed on https://socialmate.org/events with date, venue and registration details. Until then, people can register interest through https://socialmate.org/contact.
